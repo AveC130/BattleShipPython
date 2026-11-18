@@ -1,4 +1,5 @@
 '''
+By: AveC130
 Game of Rock Paper Scissors
 Made: 11/15/2026
 '''
