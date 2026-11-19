@@ -59,6 +59,7 @@ def introScreen(): #parameters: none  returns: boolean
     cls()
     check = 0
     devMode = False
+    PASSWORD = 'password'
     while check!=2:
         check = int(input("Welcome to Battleship the game! \n\n1 - start new game\n2 - exit\n3 - instructions\n4 - dev mode\nEnter: ").strip())
         if check == 1:
@@ -79,11 +80,22 @@ def introScreen(): #parameters: none  returns: boolean
             print("- 'O' represents empty fields, 'X' represents a hit, '#' represents a miss.")
             return True, devMode
         elif check == 4:
-            cls()
-            print("Developer Mode activated. Ships will be visible on the board as \"T\".")
-            devMode = True
-            time.sleep(3)
-            return True, devMode
+            attempt = 3
+            password = input("Please enter your password: ").strip().lower()
+            while attempt > 0:
+                if password == PASSWORD:
+                    cls()
+                    print("Developer Mode activated. Ships will be visible on the board as \"T\".")
+                    devMode = True
+                    time.sleep(3)
+                    attempt -= 1
+                    return True, devMode
+                elif password != PASSWORD:
+                    cls()
+                    print("Invalid password. Please try again.")
+                    password = input("Please enter your password: ").strip()
+                    attempt += 1
+
         else:
             print("Enter valid number.")
 
@@ -230,4 +242,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/19/2024 2:08 AM 
+# Last edit: 11/29/2024 12:45 AM 
