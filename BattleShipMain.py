@@ -62,17 +62,18 @@ def main():
             time.sleep(2)
         runner, devMode = introScreen()
 
-def introScreen(): #parameters: none  returns: boolean
+def introScreen():
+    # Guides user into chosing what mode to play the game in, 
+    # and returns two booleans to determine if the game should continue running or not 
+    # and whether to run it on developer mode.
+
     cls()
     check = 0
     devMode = False
     while check!=2:
         check = int(input("Welcome to Battleship the game! \n\n1 - start new game\n2 - exit\n3 - instructions\n4 - dev mode\nEnter: ").strip())
         if check == 1:
-            time.sleep(0.5)
-            cls()
-            gameBoard = setRandomShips(newBoard())
-            printBoard(gameBoard, devMode)
+            time.sleep(1)
             return True, devMode
         elif check == 2:
             cls()
@@ -105,7 +106,8 @@ def introScreen(): #parameters: none  returns: boolean
         else:
             print("Enter valid number.")
 
-def newBoard(): #parameters: none  returns: 10x10 table
+def newBoard():
+    # Generates a new 10x10 board with all positions initialized to the integer 0 (empty).
     board = []
 
     for i in range(10):
@@ -116,7 +118,11 @@ def newBoard(): #parameters: none  returns: 10x10 table
 
     return board
 
-def setRandomShips(board): #parameters: table  returns: table
+def setRandomShips(board):
+    # Places ships of varying sizes (editable) randomly on the board without overlapping, 
+    # and returns the updated board.
+    # Follow the steps outlined in the comments below to 
+    # edit number of ships and their sizes.
 
     # Define number of ships and ship sizes
 
@@ -125,6 +131,7 @@ def setRandomShips(board): #parameters: table  returns: table
     ship3 = 3
     ship4 = 4
     ship5 = 5
+
     # NOTICE: Input ship variable in the list "fleet" below to add more ships to the game
     fleet = [ship1, ship2, ship3, ship4, ship5]
 
@@ -140,8 +147,12 @@ def setRandomShips(board): #parameters: table  returns: table
 
     return board
 
-def canPlaceShip(board, posx, posy, ship, direction): #parameters: table, posx, posy, ship, direction  returns: boolean
-    # Check if the ship can be placed in the specified direction without going out of bounds or overlapping with existing ships
+def canPlaceShip(board, posx, posy, ship, direction):
+    # Takes the board, position, ship size, and direction as input 
+    # and returns True if the ship can be placed at the specified position 
+    # and direction without going out of bounds or overlapping with existing ships. 
+    # Otherwise, it returns False.
+
     if direction == 'up':
         if posy - ship + 1 < 0:
             return False
@@ -168,7 +179,8 @@ def canPlaceShip(board, posx, posy, ship, direction): #parameters: table, posx, 
                 return False
     return True 
 
-def placeShip(board, posx, posy, ship, direction): #parameters: table, posx, posy, ship, direction  returns: none
+def placeShip(board, posx, posy, ship, direction):
+    # Places a ship on the board at the specified position and direction.
     if direction == 'up':
         for i in range(ship):
             board[posy - i][posx] = "1"
@@ -182,7 +194,10 @@ def placeShip(board, posx, posy, ship, direction): #parameters: table, posx, pos
         for i in range(ship):
             board[posy][posx + i] = "1"
 
-def hitShip(board, posx, posy): #parameters: table, posx, posy  returns: none
+def hitShip(board, posx, posy):
+    # Takes the board and the position of the hit as input,
+    # and updates the board whether the hit was successful or not.
+    # If the position has already been hit or missed, it prints the user accordingly.
     if board[posy][posx] == "1":
         print("Hit!")
         board[posy][posx] = "2"  # Mark as hit
@@ -194,7 +209,10 @@ def hitShip(board, posx, posy): #parameters: table, posx, posy  returns: none
         print("Miss!")
         board[posy][posx] = "3"  # Mark as miss 
 
-def checkBoard(board, checkVar): #parameters: table, str returns: boolean
+def checkBoard(board, checkVar):
+    # Checks the entire board and returns True 
+    # if all ships have been sunk (i.e., no "1" remains on the board),
+    # or if the user has chosen to quit the game (checkVar == "-1").
     if checkVar == "-1":
         return True
     for row in board:
@@ -203,7 +221,10 @@ def checkBoard(board, checkVar): #parameters: table, str returns: boolean
                 return False
     return True
 
-def printBoard(gameBoard, devMode): #parameter: table, boolean  returns: none (prints formatted gameboard)
+def printBoard(gameBoard, devMode):
+    # Prints the current state of the game board to the console.
+    # If devMode is True, ships will be visible on the board as "T".
+    # Otherwise, ships will be hidden and represented as "O".
     COLUMN_LABELS = "ABCDEFGHIJ"
     ROW_LABELS = range(1, 11)
     print("     " + " ".join(COLUMN_LABELS), end="  \n")
@@ -227,10 +248,12 @@ def printBoard(gameBoard, devMode): #parameter: table, boolean  returns: none (p
                 print("x", end=" ")  # Unknown state (assume empty)
         print()
 
-def cls(): #clears screen
+def cls():
+    # Clears screen. 
     print("\033[H\033[2J\033[3J", end="", flush=True)
 
-# edit so the game prints out when you sink a full ship, not just when you sink all the ships.
+# edit so the game prints out when you sink a full ship, 
+# not just when you sink all the ships.
 
 if __name__ == "__main__":
     main()
@@ -248,4 +271,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/19/2024 1:13 PM
+# Last edit: 11/19/2024 2:31 PM
