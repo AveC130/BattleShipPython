@@ -1,4 +1,11 @@
 import random, time
+import hashlib
+
+
+PASSWORD_HASH = "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+
+def hashPassword(text): #parameters: str  returns: str (hex digest)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def main():
     COLUMN_LABELS = "ABCDEFGHIJ"
@@ -59,7 +66,6 @@ def introScreen(): #parameters: none  returns: boolean
     cls()
     check = 0
     devMode = False
-    PASSWORD = 'password'
     while check!=2:
         check = int(input("Welcome to Battleship the game! \n\n1 - start new game\n2 - exit\n3 - instructions\n4 - dev mode\nEnter: ").strip())
         if check == 1:
@@ -83,14 +89,14 @@ def introScreen(): #parameters: none  returns: boolean
             attempt = 3
             password = input("Please enter your password: ").strip().lower()
             while attempt > 0:
-                if password == PASSWORD:
+                if hashPassword(password) == PASSWORD_HASH:
                     cls()
                     print("Developer Mode activated. Ships will be visible on the board as \"T\".")
                     devMode = True
                     time.sleep(3)
                     attempt -= 1
                     return True, devMode
-                elif password != PASSWORD:
+                elif password != PASSWORD_HASH:
                     cls()
                     print("Invalid password. Please try again.")
                     password = input("Please enter your password: ").strip()
@@ -242,4 +248,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/29/2024 12:45 AM 
+# Last edit: 11/19/2024 1:13 PM
