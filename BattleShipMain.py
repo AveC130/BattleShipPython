@@ -87,8 +87,9 @@ def introScreen():
             print("- 'O' represents empty fields, 'X' represents a hit, '#' represents a miss.")
             return True, devMode
         elif check == 4:
+            
             attempt = 3
-            password = input("Please enter your password: ").strip().lower()
+            password = input("Please enter your password: ")
             while attempt > 0:
                 if hashPassword(password) == PASSWORD_HASH:
                     cls()
@@ -100,7 +101,7 @@ def introScreen():
                 elif password != PASSWORD_HASH:
                     cls()
                     print("Invalid password. Please try again.")
-                    password = input("Please enter your password: ").strip()
+                    password = input("Please enter your password: ")
                     attempt += 1
 
         else:
