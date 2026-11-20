@@ -8,7 +8,6 @@ def hashPassword(text): #parameters: str  returns: str (hex digest)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 def main():
-    COLUMN_LABELS = "ABCDEFGHIJ"
     runner = True
     devMode = False
     runner, devMode = introScreen()
@@ -17,17 +16,7 @@ def main():
         cls()
         gameBoard = setRandomShips(newBoard())
         printBoard(gameBoard, devMode)
-        pos = input("Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
-        print(pos)
-        if pos != "-1":
-            posList = list(pos)
-            if posList[0] != "-1":
-                posx = COLUMN_LABELS.index(posList[0])
-                posy = int(posList[1]) -1
-            else:
-                posx = "-1"
-        else:
-            posx = "-1"
+        pos, posx, posy = getUserPosition()
 
         while not checkBoard(gameBoard, posx):
             for i in pos:
@@ -41,16 +30,7 @@ def main():
             printBoard(gameBoard, devMode)
             if checkBoard(gameBoard, posx):
                 break
-            pos = input("Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
-            if pos != "-1":
-                posList = list(pos)
-                if posList[0] != "-1":
-                    posx = COLUMN_LABELS.index(posList[0])
-                    posy = int(posList[1]) -1
-                else:
-                    posx = "-1"
-            else:
-                posx = "-1"
+            pos, posx, posy = getUserPosition()
         cls()
         if posx != "-1":
             print("You sunk all the ships! Congratulations!")
@@ -61,6 +41,25 @@ def main():
             print("Thanks for playing!")
             time.sleep(2)
         runner, devMode = introScreen()
+
+def getUserPosition():
+    COLUMN_LABELS = "ABCDEFGHIJ"
+    pos = input("Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
+    while len(pos) != 2:
+        pos = input("Invalid position! Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
+    if pos != "-1":
+        posList = list(pos)
+        if posList[0] != "-1":
+            posx = COLUMN_LABELS.index(posList[0])
+            posy = int(posList[1]) -1
+        else:
+            posx = "-1"
+    else:
+        posx = "-1"
+        posy = "-1"
+
+    return pos, posx, posy
+
 
 def introScreen():
     # Guides user into chosing what mode to play the game in, 
@@ -87,9 +86,8 @@ def introScreen():
             print("- 'O' represents empty fields, 'X' represents a hit, '#' represents a miss.")
             return True, devMode
         elif check == 4:
-            
             attempt = 3
-            password = input("Please enter your password: ")
+            password = input("Please enter your password: ").strip().lower()
             while attempt > 0:
                 if hashPassword(password) == PASSWORD_HASH:
                     cls()
@@ -101,7 +99,7 @@ def introScreen():
                 elif password != PASSWORD_HASH:
                     cls()
                     print("Invalid password. Please try again.")
-                    password = input("Please enter your password: ")
+                    password = input("Please enter your password: ").strip()
                     attempt += 1
 
         else:
