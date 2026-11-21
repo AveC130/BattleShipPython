@@ -123,6 +123,8 @@ def startGame():
 #exit
 def exit():
     cls()
+    print('Exiting...')
+    time.sleep(1)
     print("Thanks for playing!")
     sys.exit()
 
@@ -317,4 +319,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/20/2026 9:14 PM
+# Last edit: 11/20/2026 9:17 PM
