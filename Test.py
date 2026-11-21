@@ -67,7 +67,6 @@ def introScreen():
 
     cls()
     check = 0
-    devMode = False
     while check != 2:
         check = int(input("Welcome to Battleship the game! \n\n1 - start new game\n2 - exit\n3 - instructions\n4 - dev mode\nEnter: ").strip())
         if check == 1:
@@ -94,17 +93,18 @@ def instructionScreen():
     global devMode
     devMode = False
     cls()
-    print("Instructions for Battleship:")
+    print("-------- Instructions for Battleship --------")
+    print()
     print("- Try to sink all enemy ships.")
     print("- Enter coordinates to attack (e.g., A5).")
     print("- 'O' represents empty fields, 'X' represents a hit, '#' represents a miss.")
+    print()
+    print("-------- Instructions for Battleship --------")
     time.sleep(2)
     print()
     return True, devMode
 
 def developerMode():
-    global devMode
-    devMode = True
     attempt = 3
     password = input("Please enter your password: ")
     while attempt > 0:
@@ -286,4 +286,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/20/2026 8:44 PM
+# Last edit: 11/20/2026 8:53 PM
