@@ -1,8 +1,9 @@
-import random, time #Set board and time
-import hashlib #hashing for password
-import sys #Used for system exit
+import random, time  # Set board and time
+import hashlib  # hashing for password
+import sys  # Used for system exit
 
-#------------------ Main Start ------------------
+# ------------------ Main Start ------------------
+
 def main():
     runner = True
     devMode = False
@@ -29,40 +30,83 @@ def main():
             pos, posx, posy = getUserPosition()
         cls()
         if posx != "-1":
-            print("You sunk all the ships! Congratulations!")
-            time.sleep(2)
-            print("Thanks for playing!")
+            print("You Sunk All The Ships!")
+            celebration()
             time.sleep(3)
-        else:
-            print("Thanks for playing!")
-            time.sleep(2)
+        print("Thanks for playing!")
+        time.sleep(2)
         runner, devMode = introScreen()
-#------------------ Main End ------------------
 
-#------------------ Determine Hit/User Decision Start ------------------
+def celebration():
+    banner = r"""
+    ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗██╗
+    ██║   ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝██║
+    ██║   ██║██║██║        ██║   ██║   ██║██████╔╝ ╚████╔╝ ██║
+    ╚██╗ ██╔╝██║██║        ██║   ██║   ██║██╔══██╗  ╚██╔╝  ╚═╝
+     ╚████╔╝ ██║╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║   ██╗
+      ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝
+    """
+    print(banner)
+
+# ------------------ Main End ------------------
+
+# ------------------ Determine Hit/User Decision Start ------------------
 
 def getUserPosition():
+    # Takes a user input, checks if it is valid, and returns the full user value as a string,
+    # just the X position on the board, and the Y position on the board.
+
     COLUMN_LABELS = "ABCDEFGHIJ"
     pos = input("Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
-    while len(pos) != 2:
+    while not len(pos) <= 3:
+        print("\033[1A\033[2K", end="")
         pos = input("Invalid position! Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
-    if pos != "-1":
-        posList = list(pos)
-        if posList[0] != "-1":
-            posx = COLUMN_LABELS.index(posList[0])
-            posy = int(posList[1]) -1
+    validPoint = True
+    while validPoint:
+        if pos != "-1":
+            posList = splitLetterNumber(pos)
+            if isinstance(posList[0], str) and posList[0].isalpha() and isinstance(posList[1], int) and 1 <= posList[
+                1] <= 10:
+                if posList[0] != "-1" and posList[0] in COLUMN_LABELS and int(posList[1]) <= 10 and int(
+                        posList[1]) >= 1:
+                    posx = COLUMN_LABELS.index(posList[0])
+                    posy = int(posList[1]) - 1
+                    validPoint = False
+                else:
+                    print("\033[1A\033[2K", end="")
+                    pos = input("Invalid position! Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
+            else:
+                print("\033[1A\033[2K", end="")
+                pos = input("Invalid position! Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
         else:
             posx = "-1"
-    else:
-        posx = "-1"
-        posy = "-1"
+            posy = "-1"
+            validPoint = False
 
     return pos, posx, posy
+
+def splitLetterNumber(value: str):
+    # Splits a string value given to it into letters and numbers
+    # and returns the values as a list.
+    # If there isnt any letters present, then it will return X as a placeholder value.
+
+    letters = "".join(ch for ch in value if ch.isalpha())
+    numbers = "".join(ch for ch in value if ch.isdigit())
+
+    if not letters or letters > "J":
+        letters = "X"
+    else:
+        letters = letters
+
+    numbers = int(numbers) if numbers else 99
+
+    return [letters, int(numbers)]
 
 def hitShip(board, posx, posy):
     # Takes the board and the position of the hit as input,
     # and updates the board whether the hit was successful or not.
     # If the position has already been hit or missed, it prints the user accordingly.
+
     if board[posy][posx] == "1":
         print("Hit!")
         board[posy][posx] = "2"  # Mark as hit
@@ -78,6 +122,7 @@ def checkBoard(board, checkVar):
     # Checks the entire board and returns True
     # if all ships have been sunk (i.e., no "1" remains on the board),
     # or if the user has chosen to quit the game (checkVar == "-1").
+
     if checkVar == "-1":
         return True
     for row in board:
@@ -86,9 +131,9 @@ def checkBoard(board, checkVar):
                 return False
     return True
 
-#------------------ Determine Hit/User Decision End ------------------
+# ------------------ Determine Hit/User Decision End ------------------
 
-#------------------ Main Screen (User Inputs) Start ------------------
+# ------------------ Main Screen (User Inputs) Start ------------------
 def introScreen():
     # Guides user into chosing what mode to play the game in,
     # and returns two booleans to determine if the game should continue running or not
@@ -120,7 +165,7 @@ def startGame():
     print()
     return True, False
 
-#exit
+# exit
 def exit():
     cls()
     print('Exiting...')
@@ -128,7 +173,7 @@ def exit():
     print("Thanks for playing!")
     sys.exit()
 
-#instructions
+# instructions
 def instructionScreen():
     global devMode
     devMode = False
@@ -136,7 +181,8 @@ def instructionScreen():
     print('Loading Instructions...')
     time.sleep(1)
     print('Instructions Loaded Successfully!')
-    print()
+    time.sleep(0.5)
+    cls()
     print("-------- Instructions for Battleship --------")
     print()
     print("- Try to sink all enemy ships.")
@@ -148,7 +194,7 @@ def instructionScreen():
     print()
     return True, devMode
 
-#dev mode
+# dev mode
 def developerMode():
     attempt = 3
     password = input("Please enter your password: ")
@@ -166,20 +212,19 @@ def developerMode():
             password = input("Please enter your password: ")
             attempt += 1
 
-
-#Password hash for "password"
+# Password hash for "password"
 PASSWORD_HASH = "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
 
-#Password hashing algorithm for developer password
-def hashPassword(text): #parameters: str  returns: str (hex digest)
+# Password hashing algorithm for developer password
+def hashPassword(text):  # parameters: str  returns: str (hex digest)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
-#------------------ Main Screen (User Inputs) End ------------------
+# ------------------ Main Screen (User Inputs) End ------------------
 
-
-#------------------ Creating Board Start ------------------
+# ------------------ Creating Board Start ------------------
 def newBoard():
     # Generates a new 10x10 board with all positions initialized to the integer 0 (empty).
+
     board = []
 
     for i in range(10):
@@ -189,7 +234,7 @@ def newBoard():
         board.append(row)
 
     return board
-
+    
 def setRandomShips(board):
     # Places ships of varying sizes (editable) randomly on the board without overlapping,
     # and returns the updated board.
@@ -205,7 +250,7 @@ def setRandomShips(board):
     ship5 = 5
 
     # NOTICE: Input ship variable in the list "fleet" below to add more ships to the game
-    fleet = [ship1, ship2, ship3, ship4, ship5]
+    fleet = [ship1, ship2, ship3, ship4, ship5] #Remove ships to test banner
 
     for ship in fleet:
         placed = False
@@ -218,7 +263,7 @@ def setRandomShips(board):
                 placed = True
 
     return board
-
+    
 def canPlaceShip(board, posx, posy, ship, direction):
     # Takes the board, position, ship size, and direction as input
     # and returns True if the ship can be placed at the specified position
@@ -250,7 +295,7 @@ def canPlaceShip(board, posx, posy, ship, direction):
             if board[posy][posx + i] == "1":
                 return False
     return True
-
+    
 def placeShip(board, posx, posy, ship, direction):
     # Places a ship on the board at the specified position and direction.
     if direction == 'up':
@@ -265,11 +310,12 @@ def placeShip(board, posx, posy, ship, direction):
     elif direction == 'right':
         for i in range(ship):
             board[posy][posx + i] = "1"
-
+            
 def printBoard(gameBoard, devMode):
     # Prints the current state of the game board to the console.
     # If devMode is True, ships will be visible on the board as "T".
     # Otherwise, ships will be hidden and represented as "O".
+
     COLUMN_LABELS = "ABCDEFGHIJ"
     ROW_LABELS = range(1, 11)
     print("     " + " ".join(COLUMN_LABELS), end="  \n")
@@ -292,13 +338,12 @@ def printBoard(gameBoard, devMode):
             else:
                 print("x", end=" ")  # Unknown state (assume empty)
         print()
-
+        
 def cls():
     # Clears screen.
     print("\033[H\033[2J\033[3J", end="", flush=True)
 
-#------------------ Creating Board End ------------------
-
+# ------------------ Creating Board End ------------------
 
 # edit so the game prints out when you sink a full ship,
 # not just when you sink all the ships.
@@ -307,16 +352,11 @@ if __name__ == "__main__":
     main()
 
 """
-
-
 step 1: select random position on the table (random.randint)
 step 2: figure out where free spaces are at one by one (up, down, left, right)
 step 3: out of all choices (up, down, left, right) that are free, select one at random (random.randint)
 step 4: place ship in that position (0 gets turned into 1)
 step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
-
-
-
 """
 
-# Last edit: 11/20/2026 9:17 PM
+# Last edit: 11/21/2026 4:29PM
