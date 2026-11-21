@@ -1,6 +1,6 @@
 import random, time #Set board and time
 import hashlib #hashing for password
-import sys #Used for system exit 
+import sys #Used for system exit
 
 #------------------ Main Start ------------------
 def main():
@@ -96,7 +96,7 @@ def introScreen():
 
     cls()
     check = 0
-    
+
     while check != 2:
         check = int(input("Welcome to Battleship the game! \n\n1 - New Game"
                           "\n2 - Exit\n3 - Instructions\n4 - Developer Mode\nEnter: ").strip())
@@ -113,7 +113,11 @@ def introScreen():
 
 # start new game
 def startGame():
+    print('Loading Game...')
     time.sleep(1)
+    print('Game Loaded Successfully!')
+    time.sleep(.5)
+    print()
     return True, False
 
 #exit
@@ -127,6 +131,10 @@ def instructionScreen():
     global devMode
     devMode = False
     cls()
+    print('Loading Instructions...')
+    time.sleep(1)
+    print('Instructions Loaded Successfully!')
+    print()
     print("-------- Instructions for Battleship --------")
     print()
     print("- Try to sink all enemy ships.")
@@ -286,7 +294,7 @@ def printBoard(gameBoard, devMode):
 def cls():
     # Clears screen.
     print("\033[H\033[2J\033[3J", end="", flush=True)
-    
+
 #------------------ Creating Board End ------------------
 
 
@@ -309,4 +317,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/20/2026 9:06 PM
+# Last edit: 11/20/2026 9:14 PM
