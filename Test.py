@@ -68,22 +68,22 @@ def introScreen():
     cls()
     check = 0
     devMode = False
-    while check!=2:
+    while check != 2:
         check = int(input("Welcome to Battleship the game! \n\n1 - start new game\n2 - exit\n3 - instructions\n4 - dev mode\nEnter: ").strip())
         if check == 1:
-            startGame()
+            return startGame()
         elif check == 2:
             exit()
         elif check == 3:
             instructionScreen()
         elif check == 4:
-            developerMode()
+            return developerMode()
         else:
             print("Enter valid number.")
 
 def startGame():
     time.sleep(1)
-    return True, devMode
+    return True, False
 
 def exit():
     cls()
@@ -286,4 +286,4 @@ step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 
 """
 
-# Last edit: 11/20/2024 7:44 PM
+# Last edit: 11/20/2026 8:44 PM
