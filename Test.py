@@ -23,7 +23,7 @@ def main():
                 elif i.isdigit():
                     posy = int(i) - 1
             hitShip(gameBoard, posx, posy)
-            time.sleep(2)
+            time.sleep(1)
             cls()
             printBoard(gameBoard, devMode)
             if checkBoard(gameBoard, posx):
@@ -231,7 +231,8 @@ def loadingGame():
     print(f'Loading Game', end='', flush=True)
     for i in range(3):
         print('.', end='',flush=True)
-        time.sleep(.5)
+        time.sleep(.7)
+    rmLoading()
     print()
     print('Game Loaded Successfully!')
     time.sleep(.5)
@@ -241,6 +242,7 @@ def exitingGame():
     for i in range(3):
         print('.', end='', flush=True)
         time.sleep(.5)
+    rmLoading()
     print()
     print('Thanks For Playing!')
     time.sleep(.5)
@@ -250,10 +252,14 @@ def loadingInstruction():
     for i in range(3):
         print('.', end='', flush=True)
         time.sleep(.5)
+    rmLoading()
     print()
     print('Instructions Loaded Successfully!')
     time.sleep(.5)
     print()
+
+def rmLoading(): #Deletes "loading..."
+    print('\r' + ' ' * 40 + '\r', end='', flush=True)
 
 # ------------------ Loading Screen End ------------------
 
