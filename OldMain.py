@@ -1,3 +1,4 @@
+# Backup 1 (working) on Nov 21st, 2026 at 10:35 PM
 import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
