@@ -10,5 +10,11 @@
    - Add a score board to keep track of ship sunken.
   
 
-
-
+#Documentation from python
+"""
+step 1: select random position on the table (random.randint)
+step 2: figure out where free spaces are at one by one (up, down, left, right)
+step 3: out of all choices (up, down, left, right) that are free, select one at random (random.randint)
+step 4: place ship in that position (0 gets turned into 1)
+step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
+"""
