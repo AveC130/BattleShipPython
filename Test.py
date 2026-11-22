@@ -2,6 +2,7 @@ import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
 
+
 # ------------------ Main Start ------------------
 
 def main():
@@ -37,6 +38,7 @@ def main():
         time.sleep(2)
         runner, devMode = introScreen()
 
+
 def celebration():
     banner = r"""
     ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗██╗
@@ -47,6 +49,7 @@ def celebration():
       ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝
     """
     print(banner)
+
 
 # ------------------ Main End ------------------
 
@@ -85,6 +88,7 @@ def getUserPosition():
 
     return pos, posx, posy
 
+
 def splitLetterNumber(value: str):
     # Splits a string value given to it into letters and numbers
     # and returns the values as a list.
@@ -101,6 +105,7 @@ def splitLetterNumber(value: str):
     numbers = int(numbers) if numbers else 99
 
     return [letters, int(numbers)]
+
 
 def hitShip(board, posx, posy):
     # Takes the board and the position of the hit as input,
@@ -131,6 +136,7 @@ def checkBoard(board, checkVar):
                 return False
     return True
 
+
 # ------------------ Determine Hit/User Decision End ------------------
 
 # ------------------ Main Screen (User Inputs) Start ------------------
@@ -156,32 +162,27 @@ def introScreen():
         else:
             print("Enter valid number.")
 
+
 # start new game
 def startGame():
-    print('Loading Game...')
-    time.sleep(1)
-    print('Game Loaded Successfully!')
-    time.sleep(.5)
+    loadingGame()
     print()
     return True, False
+
 
 # exit
 def exit():
     cls()
-    print('Exiting...')
-    time.sleep(1)
-    print("Thanks for playing!")
+    exitingGame()
     sys.exit()
+
 
 # instructions
 def instructionScreen():
     global devMode
     devMode = False
     cls()
-    print('Loading Instructions...')
-    time.sleep(1)
-    print('Instructions Loaded Successfully!')
-    time.sleep(0.5)
+    loadingInstruction()
     cls()
     print("-------- Instructions for Battleship --------")
     print()
@@ -193,6 +194,7 @@ def instructionScreen():
     time.sleep(2)
     print()
     return True, devMode
+
 
 # dev mode
 def developerMode():
@@ -212,14 +214,48 @@ def developerMode():
             password = input("Please enter your password: ")
             attempt += 1
 
+
 # Password hash for "password"
 PASSWORD_HASH = "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+
 
 # Password hashing algorithm for developer password
 def hashPassword(text):  # parameters: str  returns: str (hex digest)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 # ------------------ Main Screen (User Inputs) End ------------------
+
+# ------------------ Loading Screen Start ------------------
+
+def loadingGame():
+    print(f'Loading Game', end='', flush=True)
+    for i in range(3):
+        print('.', end='',flush=True)
+        time.sleep(.5)
+    print()
+    print('Game Loaded Successfully!')
+    time.sleep(.5)
+
+def exitingGame():
+    print(f'Exiting', end='', flush=True)
+    for i in range(3):
+        print('.', end='', flush=True)
+        time.sleep(.5)
+    print()
+    print('Thanks For Playing!')
+    time.sleep(.5)
+
+def loadingInstruction():
+    print(f'Loading Instructions', end='', flush=True)
+    for i in range(3):
+        print('.', end='', flush=True)
+        time.sleep(.5)
+    print()
+    print('Instructions Loaded Successfully!')
+    time.sleep(.5)
+    print()
+
+# ------------------ Loading Screen End ------------------
 
 # ------------------ Creating Board Start ------------------
 def newBoard():
@@ -234,7 +270,8 @@ def newBoard():
         board.append(row)
 
     return board
-    
+
+
 def setRandomShips(board):
     # Places ships of varying sizes (editable) randomly on the board without overlapping,
     # and returns the updated board.
@@ -250,7 +287,7 @@ def setRandomShips(board):
     ship5 = 5
 
     # NOTICE: Input ship variable in the list "fleet" below to add more ships to the game
-    fleet = [ship1, ship2, ship3, ship4, ship5] #Remove ships to test banner
+    fleet = [ship1, ship2, ship3, ship4, ship5]  # Remove ships to test banner
 
     for ship in fleet:
         placed = False
@@ -263,7 +300,8 @@ def setRandomShips(board):
                 placed = True
 
     return board
-    
+
+
 def canPlaceShip(board, posx, posy, ship, direction):
     # Takes the board, position, ship size, and direction as input
     # and returns True if the ship can be placed at the specified position
@@ -295,7 +333,8 @@ def canPlaceShip(board, posx, posy, ship, direction):
             if board[posy][posx + i] == "1":
                 return False
     return True
-    
+
+
 def placeShip(board, posx, posy, ship, direction):
     # Places a ship on the board at the specified position and direction.
     if direction == 'up':
@@ -310,7 +349,8 @@ def placeShip(board, posx, posy, ship, direction):
     elif direction == 'right':
         for i in range(ship):
             board[posy][posx + i] = "1"
-            
+
+
 def printBoard(gameBoard, devMode):
     # Prints the current state of the game board to the console.
     # If devMode is True, ships will be visible on the board as "T".
@@ -338,10 +378,12 @@ def printBoard(gameBoard, devMode):
             else:
                 print("x", end=" ")  # Unknown state (assume empty)
         print()
-        
+
+
 def cls():
     # Clears screen.
     print("\033[H\033[2J\033[3J", end="", flush=True)
+
 
 # ------------------ Creating Board End ------------------
 
@@ -359,4 +401,4 @@ step 4: place ship in that position (0 gets turned into 1)
 step 5: repeat steps 1-4 for each ship (ship1, ship2, ship3)
 """
 
-# Last edit: 11/21/2026 4:29PM
+# Last edit: 11/21/2026 7:50 PM
