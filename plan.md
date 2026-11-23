@@ -1,6 +1,6 @@
 <h1> Plan for the game and the steps </h1>
 
-1. Ship tracker | [NOT FINISHED] + [NOT STARTED] - No One
+1. Ship tracker | COMPLETED
    - Keep track of ship (If sunken or not)
 
 2. Add setting for developer mode | [NOT FINISHED] + [NOT STARTED] - No One
