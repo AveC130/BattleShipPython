@@ -12,7 +12,9 @@
 4. Change Dev Mode into Sandbox mode
    - Ask user of how many ships that want to play with
    - If they want to see ship (or etc) they will need password
-  
+
+5. Put password key (hash and decoding key) in another file
+ 
 Twist - Friendly, points, mines
      
 #Documentation from python
