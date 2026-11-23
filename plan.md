@@ -9,7 +9,12 @@
 3. Score Board | [NOT FINISHED] + [NOT STARTED] - No one
    - Add a score board to keep track of ship sunken.
   
-
+4. Change Dev Mode into Sandbox mode
+   - Ask user of how many ships that want to play with
+   - If they want to see ship (or etc) they will need password
+  
+Twist - Friendly, points, mines
+     
 #Documentation from python
 """
 step 1: select random position on the table (random.randint)
