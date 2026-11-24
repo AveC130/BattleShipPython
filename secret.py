@@ -1,0 +1,3 @@
+PASSWORD_HASH="11b84a8d87abda53a97e7cd9fa746a499587d749756cbe16d880e75a3c715520"
+SALT = "$5^*(1%)"
+#temporary
