@@ -249,7 +249,6 @@ def exit():
 
 # instructions
 def instructionScreen():
-    global devMode
     devMode = False
     cls()
     loadingInstruction()
