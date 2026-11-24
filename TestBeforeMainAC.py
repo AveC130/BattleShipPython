@@ -271,12 +271,13 @@ except ModuleNotFoundError:
 
 #Checks password
 def passwordCheck():
+
     if PASSWORD_HASH is None or SALT is None:
         cls()
         print("Developer Mode Is Unavailable At This Time!")
         rmLine()
         time.sleep(3)
-        exit()
+        introScreen()
         return False
     
     attempt = 0
