@@ -1,9 +1,15 @@
+'''
+Project: Battle Ship With Twist
+Made by: Sarvesh Sundar and Avery Chen
+'''
+
 import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
 
 # ------------------ Main Start ------------------
 
+#Runs the entire game
 def main():
     #runner = True
     #devMode = False
@@ -49,7 +55,7 @@ def main():
             exitingLine()
         runner, sandboxMode, devMode = introScreen()
 
-
+#Banner shown after all ship have sunken
 def celebration():
     banner = r"""
     ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗██╗
@@ -61,14 +67,17 @@ def celebration():
     """
     print(banner)
 
-
 # ------------------ Main End ------------------
 
 # ------------------ Determine Hit/User Decision Start ------------------
 
+#Gets user position and checks if its vaild
 def getUserPosition():
-    # Takes a user input, checks if it is valid, and returns the full user value as a string,
-    # just the X position on the board, and the Y position on the board.
+    '''
+    Takes a user input, checks if it is valid, and returns the full user value as a string,
+    just the X position on the board, and the Y position on the board.
+    '''
+
     COLUMN_LABELS = "ABCDEFGHIJ"
     pos = input("Enter position to hit (e.g. A5, -1 to quit): ").strip().upper()
     while not len(pos) <= 3:
@@ -95,11 +104,13 @@ def getUserPosition():
 
     return posList, exitCheck
 
-
+#Vailidate user input
 def splitLetterNumber(value: str):
-    # Splits a string value given to it into letters and numbers
-    # and returns the values as a list.
-    # If there isnt any letters present, then it will return X as a placeholder value.
+    '''
+    Splits a string value given to it into letters and numbers
+    and returns the values as a list.
+    If there isnt any letters present, then it will return X as a placeholder value.
+    '''
 
     letters = "".join(ch for ch in value if ch.isalpha())
     numbers = "".join(ch for ch in value if ch.isdigit())
@@ -113,11 +124,14 @@ def splitLetterNumber(value: str):
 
     return [letters, int(numbers)]
 
-
+#Determine if ship has been hit, missed, or same spot has been entered
 def hitShip(board, bposx, bposy, fleet):
-    # Takes the board and the position of the hit as input,
-    # and updates the board whether the hit was successful or not.
-    # If the position has already been hit or missed, it prints the user accordingly.
+    '''
+    Takes the board and the position of the hit as input,
+    and updates the board whether the hit was successful or not.
+    If the position has already been hit or missed, it prints the user accordingly.
+    '''
+    
     score = 0
     if board[bposy][bposx] == "1": 
         print("Hit!")
@@ -135,10 +149,13 @@ def hitShip(board, bposx, bposy, fleet):
         board[bposy][bposx] = "3"  # Mark as miss
         return score
 
+#Checks board
 def checkBoard(board, checkVar):
-    # Checks the entire board and returns True
-    # if all ships have been sunk (i.e., no "1" remains on the board),
-    # or if the user has chosen to quit the game (checkVar == "-1").
+    '''
+    Checks the entire board and returns True
+    if all ships have been sunk (i.e., no "1" remains on the board),
+    or if the user has chosen to quit the game (checkVar == "-1").
+    '''
 
     if checkVar == -1:
         return True
@@ -148,6 +165,7 @@ def checkBoard(board, checkVar):
                 return False
     return True
 
+#Control ships and gives points based on hit and sunk
 def shipManager(board, fleet, bposx, bposy):
     score = 0
     if board[bposy][bposx] == "2":
@@ -171,15 +189,18 @@ def shipManager(board, fleet, bposx, bposy):
                     return score
     return score
 
-
 # ------------------ Determine Hit/User Decision End ------------------
 
 # ------------------ Main Screen (User Inputs) Start ------------------
-def introScreen():
-    # Guides user into chosing what mode to play the game in,
-    # and returns two booleans to determine if the game should continue running or not
-    # and whether to run it on developer mode.
 
+#Main Screen, user decision on what to do
+def introScreen():
+    '''
+    Guides user into chosing what mode to play the game in,
+    and returns two booleans to determine if the game should continue running or not
+    and whether to run it on developer mode.
+    '''
+    
     cls()
     check = 0
 
@@ -262,7 +283,6 @@ def sandboxMode():
 
 #Allow the user to play without secret.py file
 #Dont remove the "# type: ignore". It wont break it, its just for looks
-
 try:
     from secret import PASSWORD_HASH, SALT # type: ignore
 except ModuleNotFoundError:
@@ -303,14 +323,20 @@ def passwordCheck():
     rmLine()
     return False
 
-# Password hashing algorithm for developer password
-# parameters: str returns: str (hex digest)
-def hashPassword(password, SALT): return hashlib.sha256((SALT + password).encode("utf-8")).hexdigest() 
+
+#Password hashing
+def hashPassword(password, SALT): 
+    '''
+    Password hashing algorithm for developer password
+    parameters: str returns: str (hex digest)
+    '''
+    return hashlib.sha256((SALT + password).encode("utf-8")).hexdigest() 
 
 # ------------------ Main Screen (User Inputs) End ------------------
 
 # ------------------ Loading Screen Start ------------------
 
+#Loads sandbox visuals
 def loadingSandboxMode(): 
     print(f'Loading Sandbox Environment', end='', flush=True)
     for i in range(3):
@@ -321,7 +347,11 @@ def loadingSandboxMode():
     print('Sandbox Environment Loaded Successfully!')
     time.sleep(.7)
 
-def loadingGame(): # Qol: swapped print() statement with rmLine() 
+#Loading game visuals
+def loadingGame():
+    '''
+    Qol: swapped print() statement with rmLine() 
+    '''
     print(f'Loading Game', end='', flush=True)
     for i in range(3):
         print('.', end='',flush=True)
@@ -331,7 +361,12 @@ def loadingGame(): # Qol: swapped print() statement with rmLine()
     print('Game Loaded Successfully!')
     time.sleep(.7)
 
-def exitingGame(): # Qol: swapped print() statement with rmLine() 
+#Exiting game visuals
+def exitingGame(): 
+    '''
+    Qol: swapped print() statement with rmLine() 
+    '''
+    
     print(f'Exiting', end='', flush=True)
     for i in range(3):
         print('.', end='', flush=True)
@@ -341,7 +376,11 @@ def exitingGame(): # Qol: swapped print() statement with rmLine()
     print('Thanks For Playing!')
     # time.sleep(1) moved to function exit() for universalizing this function
 
-def loadingInstruction(): # Qol: swapped print() statement with rmLine() 
+#Loading instruction visuals
+def loadingInstruction(): 
+    '''
+    Qol: swapped print() statement with rmLine() 
+    '''
     print(f'Loading Instructions', end='', flush=True)
     for i in range(3):
         print('.', end='', flush=True)
@@ -352,6 +391,7 @@ def loadingInstruction(): # Qol: swapped print() statement with rmLine()
     time.sleep(.5)
     print()
 
+#Exiting visuals
 def exitingLine(): 
     print(f'Exiting', end='', flush=True)
     for i in range(3):
@@ -363,9 +403,13 @@ def exitingLine():
 # ------------------ Loading Screen End ------------------
 
 # ------------------ Creating Board Start ------------------
-def newBoard():
-    # Generates a new 10x10 board with all positions initialized to the integer 0 (empty).
 
+#Create a board
+def newBoard():
+    '''
+    Generates a new 10x10 board with all positions initialized to the integer 0 (empty).
+    '''
+    
     board = []
 
     for i in range(10):
@@ -376,19 +420,21 @@ def newBoard():
 
     return board
 
-
+#Determine placement of ships on board
 def setRandomShips(board, sandboxMode):
-    # Places ships of varying sizes (editable) randomly on the board without overlapping,
-    # and returns the updated board.
-    # Follow the steps outlined in the comments below to
-    # edit number of ships and their sizes.
-
-    # Each ship list within fleet will contain all its positions in the order of:
-    # position x, position y, position 2 x, position 2 y, ... position n x, position n y.
-    # The first position (the value at position 0) will always be the size of the ship
-    # The second position (The value at position 1) will always be its status (True for alive, False for sunk) 
-
-    # Default values for ships and sizes
+    '''
+    Places ships of varying sizes (editable) randomly on the board without overlapping,
+    and returns the updated board.
+    Follow the steps outlined in the comments below to
+    edit number of ships and their sizes.
+    
+    Each ship list within fleet will contain all its positions in the order of:
+    position x, position y, position 2 x, position 2 y, ... position n x, position n y.
+    The first position (the value at position 0) will always be the size of the ship
+    The second position (The value at position 1) will always be its status (True for alive, False for sunk) 
+    
+    Default values for ships and sizes
+    '''
 
     ship1 = [2, True]
     ship2 = [2, True]
@@ -423,6 +469,7 @@ def setRandomShips(board, sandboxMode):
                 placed = True
     return board, fleet
 
+#Determines how many ships and how big in sandbox mode
 def fleetMaker():
     fleet = []
     check = True
@@ -446,12 +493,14 @@ def fleetMaker():
     cls() # clears screen to remove prompts of ships
     return fleet
 
+#Determine if ship is placeable
 def canPlaceShip(board, posx, posy, ship, direction):
-    # Takes the board, position, ship size, and direction as input
-    # and returns True if the ship can be placed at the specified position
-    # and direction without going out of bounds or overlapping with existing ships.
-    # Otherwise, it returns False.
-
+    '''
+    Takes the board, position, ship size, and direction as input
+    and returns True if the ship can be placed at the specified position
+    and direction without going out of bounds or overlapping with existing ships.
+    Otherwise, it returns False.
+    '''
     if direction == 'up':
         if posy - ship + 1 < 0:
             return False
@@ -478,9 +527,12 @@ def canPlaceShip(board, posx, posy, ship, direction):
                 return False
     return True
 
-
+#Places the ship in the location
 def placeShip(board, posx, posy, ship, direction):
-    # Places a ship on the board at the specified position and direction.
+    '''
+    Places a ship on the board at the specified position and direction.
+    '''
+    
     if direction == 'up':
         for i in range(ship[0]):
             board[posy - i][posx] = "1"
@@ -502,11 +554,13 @@ def placeShip(board, posx, posy, ship, direction):
             ship.append(posx+i)
             ship.append(posy)
 
-
+#Prints the outline and the board along with the colors
 def printBoard(gameBoard, devMode):
-    # Prints the current state of the game board to the console.
-    # If devMode is True, ships will be visible on the board as "T".
-    # Otherwise, ships will be hidden and represented as "O".
+    '''
+    Prints the current state of the game board to the console.
+    If devMode is True, ships will be visible on the board as "T".
+    Otherwise, ships will be hidden and represented as "O".
+    '''
 
     COLUMN_LABELS = "ABCDEFGHIJ"
     ROW_LABELS = range(1, 11)
@@ -531,6 +585,7 @@ def printBoard(gameBoard, devMode):
                 print("\U00002B1B", end="")  # Unknown state (assume empty) # Black block
         print()
 
+#Keep track of ships not sunken
 def printShips(fleet):
     shipsAlive = 0
     for i in fleet:
@@ -538,23 +593,28 @@ def printShips(fleet):
             shipsAlive += 1
     print("ships afloat:", shipsAlive)
 
-def printPoints(score): print("Score:", score)
+#Keeps track of score
+def printPoints(score): 
+    print("Score:", score)
 
+#Clear screen
 def cls():
-    # Clears screen.
     print("\033[H\033[2J\033[3J", end="", flush=True)
 
-def rmLine(): # Qol: Changed rmLoading() into rmLine() as it does the same thing plus using it at other parts
-    # Uses ANSI escape codes to erase the line above and move the cursor up.  
+#Removes previous line
+def rmLine(): 
+    '''
+    Qol: Changed rmLoading() into rmLine() as it does the same thing plus using it at other parts
+    Uses ANSI escape codes to erase the line above and move the cursor up. 
+    '''
+     
     print("\033[1A\033[2K", end="")
 
 # ------------------ Creating Board End ------------------
 
-# edit so the game prints out when you sink a full ship,
-# not just when you sink all the ships.
-
+#All in one deal
 if __name__ == "__main__":
     main()
 
 
-# Last edit: 11/24/2026 3:10 AM
+# Last edit: 11/24/2026 2:52 PM
