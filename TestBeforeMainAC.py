@@ -10,7 +10,6 @@ import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
 
-
 # ----------------- Imports Break -----------------
 
 #Allow the user to play without secret.py file
