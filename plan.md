@@ -3,19 +3,19 @@
 1. Ship tracker | COMPLETED
    - Keep track of ship (If sunken or not)
 
-2. Add setting for developer mode | [NOT FINISHED] + [NOT STARTED] - No One
+2. Add setting for developer mode | COMPLETED
    - Add numbers and limit for ships for testing purposes
 
-3. Score Board | [NOT FINISHED] + [NOT STARTED] - No one
+3. Score Board | COMPLETED
    - Add a score board to keep track of ship sunken.
   
-4. Change Dev Mode into Sandbox mode
+4. Change Dev Mode into Sandbox mode | COMPLETED
    - Ask user of how many ships that want to play with
    - If they want to see ship (or etc) they will need password
 
-5. Put password key (hash and decoding key) in another file
- 
-Twist - Friendly, points, mines
+5. Put password key (hash and decoding key) in another file | COMPLETED
+
+6. Twist - Friendly, points, mines | NOT COMPLETED
      
 #Documentation from python
 """
