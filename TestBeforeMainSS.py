@@ -1,20 +1,24 @@
 import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
+from secret import PASSWORD_HASH, SALT 
 
 
 # ------------------ Main Start ------------------
 
 def main():
-    runner = True
-    devMode = False
-    runner, devMode = introScreen()
+    #runner = True
+    #devMode = False
+    #sandboxMode = False
+    runner, sandboxMode, devMode = introScreen()
 
     while runner:
         cls()
-        gameBoard, fleet = setRandomShips(newBoard(), devMode) 
+        gameBoard, fleet = setRandomShips(newBoard(), sandboxMode)
+        score = 0
         printBoard(gameBoard, devMode)
         printShips(fleet)
+        printPoints(score)
         upos, exitCheck = getUserPosition()
 
         while not checkBoard(gameBoard, exitCheck):
@@ -23,25 +27,29 @@ def main():
                     bposx = ord(i) - 65
                 elif str(i).isdigit():
                     bposy = int(i) - 1
-            hitShip(gameBoard, bposx, bposy, fleet)
+            score += hitShip(gameBoard, bposx, bposy, fleet)
             time.sleep(1)
             cls()
             printBoard(gameBoard, devMode)
             if checkBoard(gameBoard, exitCheck):
                 break
             printShips(fleet)
+            printPoints(score)
             upos, exitCheck = getUserPosition()
         cls()
         if exitCheck != -1:
             print("You Sunk All The Ships!")
             celebration()
             time.sleep(3)
+            print("Your Total ", end="")
+            printPoints(score)
+            time.sleep(3)
             cls()
             print("Thanks for playing!")
             time.sleep(2)
         else:
             exitingLine()
-        runner, devMode = introScreen()
+        runner, sandboxMode, devMode = introScreen()
 
 
 def celebration():
@@ -112,18 +120,22 @@ def hitShip(board, bposx, bposy, fleet):
     # Takes the board and the position of the hit as input,
     # and updates the board whether the hit was successful or not.
     # If the position has already been hit or missed, it prints the user accordingly.
-
+    score = 0
     if board[bposy][bposx] == "1": 
         print("Hit!")
         board[bposy][bposx] = "2"  # Mark as hit
-        shipManager(board, fleet, bposx, bposy)
+        score+= shipManager(board, fleet, bposx, bposy)
+        return score
     elif board[bposy][bposx] == "2":
         print("You already hit this position. Try again.")
+        return score
     elif board[bposy][bposx] == "3":
         print("You already missed this position. Try again.")
+        return score
     else:
         print("Miss!")
         board[bposy][bposx] = "3"  # Mark as miss
+        return score
 
 def checkBoard(board, checkVar):
     # Checks the entire board and returns True
@@ -139,12 +151,14 @@ def checkBoard(board, checkVar):
     return True
 
 def shipManager(board, fleet, bposx, bposy):
+    score = 0
     if board[bposy][bposx] == "2":
         for ship in fleet:
             for l in range(2, len(ship), 2):
                 if ship[l] == bposx and ship[l + 1] == bposy:
                     ship[l] = -1
                     ship[l + 1] = -1
+                    score += 100 
                     alive = ship[1]
                     sunk = True
                     for pos in range(2, len(ship), 2):
@@ -153,10 +167,11 @@ def shipManager(board, fleet, bposx, bposy):
                             break
                     ship[1] = not sunk
                     if alive and not ship[1]:
-                        print("You sunk a ship!")
+                        print("You sunk a ship! (extra 50 points)")
+                        score += 50
                         time.sleep(1)
-                    return fleet
-    return fleet
+                    return score
+    return score
 
 
 # ------------------ Determine Hit/User Decision End ------------------
@@ -172,7 +187,7 @@ def introScreen():
 
     while check != 2:
         check = int(input("Welcome to Battleship the game! \n\n1 - New Game"
-                          "\n2 - Exit\n3 - Instructions\n4 - Developer Mode\nEnter: ").strip())
+                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip())
         if check == 1:
             return startGame()
         elif check == 2:
@@ -180,17 +195,19 @@ def introScreen():
         elif check == 3:
             instructionScreen()
         elif check == 4:
-            return developerMode()
+            return sandboxMode()
         else:
             print("Enter valid number.")
 
 
 # start new game
 def startGame():
+    sandboxMode = False
+    devMode = False
     cls()
     loadingGame()
     print()
-    return True, False
+    return True, sandboxMode, devMode
 
 
 # exit
@@ -218,51 +235,72 @@ def instructionScreen():
     print()
     return True, devMode
 
-# dev mode
-def developerMode():
-    attempt = 0
+# sandbox mode
+def sandboxMode():
+    sandboxMode = True
     devMode = False
     cls()
+    devCheck = True
+    while devCheck:
+        check = input("Do you want to enable Developer Mode? (password required) Yes/No : ").lower().strip()
+        if check == "yes":
+            if passwordCheck():
+                cls()
+                print("Developer Mode activated. Ships will be visible on the board as '\U0001F7E9'.")
+                time.sleep(3)
+                rmLine()
+                devMode = True
+                loadingSandboxMode()
+                return True, sandboxMode, devMode
+            else:
+                return False, sandboxMode, devMode
+        elif check == "no":
+            rmLine()
+            loadingSandboxMode()
+            return True, sandboxMode, devMode
+        else:
+            rmLine()
+            print("Please enter a valid entry. ", end="")
+    
+def passwordCheck():
+    attempt = 0
+    cls()
     password = input("Please enter your password: ")
-    while attempt < 2:
-        if hashPassword(password) == PASSWORD_HASH:
-            cls()
-            print("Developer Mode activated. Ships will be visible on the board as '\U0001F7E9'.")
-            devMode = True
-            loadingDevMode()
-            #attempt += 1
-            return True, devMode
-        elif password != PASSWORD_HASH:
+    while attempt < 3:
+        if hashPassword(password, SALT) == PASSWORD_HASH:
+            print("Password valid!")
+            time.sleep(2)
+            rmLine()
+            print("Welcome developer!")
+            time.sleep(1.5)
+            rmLine()
+            return True
+        else:
             cls()
             attempt += 1 
             print("Invalid password. Please try again.")
             password = input("Please enter your password: ")
-            
-    cls()
     print("Too many failed attempts. ", end="")
     exitingGame()
     rmLine()
-    return False, devMode
-
-# Password hash for "password"
-PASSWORD_HASH = "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+    return False
 
 # Password hashing algorithm for developer password
-def hashPassword(text):  # parameters: str  returns: str (hex digest)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+# parameters: str returns: str (hex digest)
+def hashPassword(password, SALT): return hashlib.sha256((SALT + password).encode("utf-8")).hexdigest() 
 
 # ------------------ Main Screen (User Inputs) End ------------------
 
 # ------------------ Loading Screen Start ------------------
 
-def loadingDevMode(): # Will be changed to sandbox when doing that
-    print(f'Loading Developer Environment', end='', flush=True)
+def loadingSandboxMode(): 
+    print(f'Loading Sandbox Environment', end='', flush=True)
     for i in range(3):
         print('.', end='',flush=True)
         time.sleep(.7)
     print()
     rmLine()
-    print('Developer Environment Loaded Successfully!')
+    print('Sandbox Environment Loaded Successfully!')
     time.sleep(.7)
 
 def loadingGame(): # Qol: swapped print() statement with rmLine() 
@@ -321,7 +359,7 @@ def newBoard():
     return board
 
 
-def setRandomShips(board, devMode):
+def setRandomShips(board, sandboxMode):
     # Places ships of varying sizes (editable) randomly on the board without overlapping,
     # and returns the updated board.
     # Follow the steps outlined in the comments below to
@@ -340,13 +378,13 @@ def setRandomShips(board, devMode):
     ship4 = [4, True]
     ship5 = [5, True]
 
-    if devMode:
+    if sandboxMode:
         temp = True
         while temp:
-            checkCustom = input("Do you want to choose your own ships or use default ships? (yes/no): ")
+            checkCustom = input("Do you want to choose your own ships instead of default ships? (yes/no): ")
             rmLine()
             if checkCustom.strip().lower() == "yes":
-                fleet = fleetMaker() # devMode (sandbox) custom fleet
+                fleet = fleetMaker() # sandbox custom fleet
                 temp = False
             elif checkCustom.strip().lower() == "no":
                 fleet = [ship1, ship2, ship3, ship4, ship5]  # Default fleet
@@ -482,6 +520,8 @@ def printShips(fleet):
             shipsAlive += 1
     print("ships afloat:", shipsAlive)
 
+def printPoints(score): print("Score:", score)
+
 def cls():
     # Clears screen.
     print("\033[H\033[2J\033[3J", end="", flush=True)
@@ -499,4 +539,4 @@ if __name__ == "__main__":
     main()
 
 
-# Last edit: 11/23/2026 3:13 AM
+# Last edit: 11/24/2026 3:10 AM
