@@ -56,7 +56,9 @@ def main():
             
         cls()
         if islandChecker(islands):
-            print("You hit all islands! you lost! :(")
+            print("You hit all islands! you lost :(")
+            time.sleep(2)
+            rmLine()
             defeat()
             time.sleep(3)
             print("Your Total ", end="")
@@ -67,6 +69,8 @@ def main():
             time.sleep(2)
         elif exitCheck != -1:
             print("You Sunk All The Ships!")
+            time.sleep(2)
+            rmLine()
             celebration()
             time.sleep(3)
             print("Your Total ", end="")
@@ -82,6 +86,7 @@ def main():
 #Banner shown after all ship have sunken
 def celebration():
     banner = r"""
+
     ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗██╗
     ██║   ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝██║
     ██║   ██║██║██║        ██║   ██║   ██║██████╔╝ ╚████╔╝ ██║
@@ -89,7 +94,17 @@ def celebration():
      ╚████╔╝ ██║╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║   ██╗
       ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝
     """
-    print(banner)
+
+    lines = banner.strip("\n").splitlines()
+    colors = [17, 18, 19, 20, 26, 27, 32, 33, 39, 45, 51, 87] #navy to teal to cyan
+
+    frames = 33  # how many times the wave shifts before stopping
+    for offset in range(frames):
+        cls()  # clear screen each frame
+        for row, line in enumerate(lines):
+            color = colors[(row + offset) % len(colors)]
+            print(f"\033[38;5;{color}m{line}\033[0m")
+        time.sleep(0.1)
 
 def defeat():
     banner = r"""
@@ -100,7 +115,9 @@ def defeat():
     ██████╔╝███████╗██║     ███████╗██║  ██║   ██║   ██╗
     ╚═════╝ ╚══════╝╚═╝     ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚═╝
 """
-    print(banner)
+    for line in banner.strip("\n").splitlines():
+        print(line)
+        time.sleep(.5)
 
 # ------------------ Main End ------------------
 
@@ -750,4 +767,4 @@ if __name__ == "__main__":
     main()
 
 
-# Last edit: 11/24/2026 4:27 PM
+# Last edit: 11/26/2026 2:39 AM
