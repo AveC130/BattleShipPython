@@ -55,12 +55,13 @@ def main():
             upos, exitCheck = getUserPosition()
         cls()
         if exitCheck != -1:
-            print("You Sunk All The Ships!")
             celebration()
             time.sleep(3)
-            print("Your Total ", end="")
+            print("YOU  SUNK  ALL  THE  SHIPS !")
+            time.sleep(2)
+            print("Total ", end="")
             printPoints(score)
-            time.sleep(3)
+            time.sleep(5)
             cls()
             print("Thanks for playing!")
             time.sleep(2)
@@ -71,6 +72,7 @@ def main():
 #Banner shown after all ship have sunken
 def celebration():
     banner = r"""
+
     ██╗   ██╗██╗ ██████╗████████╗ ██████╗ ██████╗ ██╗   ██╗██╗
     ██║   ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝██║
     ██║   ██║██║██║        ██║   ██║   ██║██████╔╝ ╚████╔╝ ██║
@@ -78,7 +80,33 @@ def celebration():
      ╚████╔╝ ██║╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║   ██╗
       ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝
     """
-    print(banner)
+
+    lines = banner.strip("\n").splitlines()
+    colors = [17, 18, 19, 20, 26, 27, 32, 33, 39, 45, 51, 87] #navy to teal to cyan
+
+    frames = 33  # how many times the wave shifts before stopping
+    for offset in range(frames):
+        cls()  # clear screen each frame
+        for row, line in enumerate(lines):
+            color = colors[(row + offset) % len(colors)]
+            print(f"\033[38;5;{color}m{line}\033[0m")
+        time.sleep(0.1)
+
+
+def lost():
+    banner = r"""
+
+    ██╗   ██╗ ██████╗ ██╗   ██╗    ██╗      ██████╗ ███████╗███████╗
+    ╚██╗ ██╔╝██╔═══██╗██║   ██║    ██║     ██╔═══██╗██╔════╝██╔════╝
+     ╚████╔╝ ██║   ██║██║   ██║    ██║     ██║   ██║███████╗█████╗
+      ╚██╔╝  ██║   ██║██║   ██║    ██║     ██║   ██║╚════██║██╔══╝
+       ██║   ╚██████╔╝╚██████╔╝    ███████╗╚██████╔╝███████║███████╗
+       ╚═╝    ╚═════╝  ╚═════╝     ╚══════╝ ╚═════╝  ╚══════╝╚══════╝
+    """
+    
+    for line in banner.strip("\n").splitlines():
+        print(line)
+        time.sleep(.5)
 
 # ------------------ Main End ------------------
 
@@ -591,8 +619,8 @@ def printBoard(gameBoard, devMode):
                 print("\U0001F7E5", end="")  # Hit # Red block
             elif column == "3":
                 print("\U00002B1C", end="")  # Miss # White block
-            else:
-                print("\U00002B1B", end="")  # Unknown state (assume empty) # Black block
+            elif column == "4":
+                print("\U00002B1B", end="") # Bomb # Black block
         print()
 
 #Keep track of ships not sunken
@@ -628,4 +656,4 @@ if __name__ == "__main__":
     main()
 
 
-# Last edit: 11/24/2026 4:27 PM
+# Last edit: 11/24/2026 67 PM
