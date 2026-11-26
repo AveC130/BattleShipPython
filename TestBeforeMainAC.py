@@ -56,11 +56,10 @@ def main():
         #Ending of the game
         cls()
         if islandChecker(islands):
+            defeat()
+            time.sleep(2)
             print("You hit all islands! you lost :(")
             time.sleep(2)
-            rmLine()
-            defeat()
-            time.sleep(3)
             print("Your Total ", end="")
             printPoints(score)
             time.sleep(3)
@@ -68,11 +67,10 @@ def main():
             print("Thanks for playing!")
             time.sleep(2)
         elif exitCheck != -1:
-            print("You Sunk All The Ships!")
-            time.sleep(2)
-            rmLine()
             celebration()
-            time.sleep(3)
+            time.sleep(2)
+            print("You Sunk All The Ships!")
+            time.sleep(1)
             print("Your Total ", end="")
             printPoints(score)
             time.sleep(3)
@@ -557,7 +555,7 @@ def setRandomShips(board, sandboxMode, devMode):
                 placed = True
     count = 0
 
-    islandMaker(islands, devMode, board, fleet)
+    islandMaker(islands, sandboxMode, board, fleet)
 
     return board, fleet, islands
 
@@ -631,18 +629,18 @@ def fleetMaker():
     fleet = []
     check = True
     while check:
-        shipCount = int(input("How many ships do you want? (min - 1 | max - 6): "))
-        if shipCount <= 6 and shipCount >= 1:
+        shipCount = str(input("How many ships do you want? (min - 1 | max - 6): "))
+        if shipCount == '1' or shipCount == '2' or shipCount == '3' or shipCount == '4' or shipCount == '5' or shipCount == '6':
             check = False
         else:
             rmLine()
             print("Enter a valid value. ", end="")
-    for i in range(shipCount):
+    for i in range(int(shipCount)):
         check = True
         while check:
-            shipSize = int(input(f"Please enter size of the ship {i+1} (min - 2 | max - 5): "))
-            if shipSize <= 5 and shipSize >= 2:
-                fleet.append([shipSize, True])
+            shipSize = str(input(f"Please enter size of the ship {i+1} (min - 2 | max - 5): "))
+            if shipSize == '2' or shipSize == '3' or shipSize == '4' or shipSize == '5':
+                fleet.append([int(shipSize), True])
                 check = False
             else:
                 rmLine()
@@ -784,4 +782,4 @@ if __name__ == "__main__":
     main()
 
 
-# Last edit: 11/26/2026 1:08 PM
+# Last edit: 11/26/2026 5:58 PM
