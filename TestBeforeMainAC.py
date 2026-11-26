@@ -290,18 +290,21 @@ def introScreen():
     cls()
     check = 0
     while check != 2:
-        check = int(input("Welcome to Battleship the game! \n\n1 - New Game"
-                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip())
-        if check == 1:
+        check = input("Welcome to Battleship the game! \n\n1 - New Game"
+                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip()
+        if check == '1':
             return startGame()
-        elif check == 2:
+        elif check == '2':
             exit()
-        elif check == 3:
+        elif check == '3':
             instructionScreen()
-        elif check == 4:
+        elif check == '4':
             return sandboxMode()
-        else:
-            print("Enter valid number.")
+        elif check != "1234":
+            print("Enter Valid Number!")
+            time.sleep(2)
+            cls()
+            introScreen()
 
 # start new game
 def startGame():
