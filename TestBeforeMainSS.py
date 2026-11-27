@@ -8,6 +8,7 @@ Made by: Sarvesh Sundar and Avery Chen
 import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
+import getpass # Used for secret password
 
 # ----------------- Imports Break -----------------
 
@@ -293,8 +294,8 @@ def introScreen():
     cls()
     check = 0
     while check != 2:
-        check = input("Welcome to Battleship the game! \n\n1 - New Game"
-                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip()
+        print("Welcome to Battleship the game! \n\n1 - New Game\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode")
+        check = input("Enter: ").strip()
         if check == '1':
             return startGame()
         elif check == '2':
@@ -304,10 +305,10 @@ def introScreen():
         elif check == '4':
             return sandboxMode()
         elif check != "1234":
+            rmLine()
             print("Enter Valid Number!")
             time.sleep(2)
             cls()
-            introScreen()
 
 # start new game
 def startGame():
@@ -382,7 +383,8 @@ def passwordCheck():
         return False
     
     cls()
-    password = input("Please enter your password: ")
+    # getpass library takes in user input without visibly showing it in terminal (good for security)
+    password = getpass.getpass("Please enter your password: ")
     attempt = 1
     while attempt <= 3:
         if hashPassword(password, SALT) == PASSWORD_HASH:
@@ -397,7 +399,7 @@ def passwordCheck():
             if attempt <3: # :3  
                 cls()
                 print("Invalid password. Please try again.")
-                password = input("Please enter your password: ")
+                password = getpass.getpass("Please enter your password: ")
                 attempt += 1
             else:
                 attempt += 1
@@ -844,5 +846,6 @@ def rmLine():
 #All in one deal
 if __name__ == "__main__":
     main()
-    
-# Last edit: 11/26/2026 10:11 PM
+
+
+# Last edit: 11/26/2026 5:58 PM
