@@ -1,4 +1,3 @@
-
 '''
 Project: Battle Ship With Twist
 Made by: Sarvesh Sundar and Avery Chen
@@ -24,7 +23,7 @@ except ModuleNotFoundError:
 
 # ------------------ Main Start ------------------
 
-#Runs the entire game
+#Starting of game
 def main():
     #runner = True
     #devMode = False
@@ -32,7 +31,7 @@ def main():
     runner, sandboxMode, devMode = introScreen()
     while runner:
         cls()
-        gameBoard, fleet, islands = setRandomShips(newBoard(), sandboxMode, devMode)
+        gameBoard, fleet, islands = setRandomShips(newBoard(), sandboxMode)
         score = 0
         printBoard(gameBoard, devMode)
         printShips(fleet)
@@ -45,7 +44,7 @@ def main():
                 elif str(i).isdigit():
                     bposy = int(i) - 1
             score += hitShip(gameBoard, bposx, bposy, fleet, islands)
-            time.sleep(1)
+            time.sleep(1.5)
             cls()
             printBoard(gameBoard, devMode)
             if checkBoard(gameBoard, exitCheck) or islandChecker(islands):
@@ -53,14 +52,14 @@ def main():
             printShips(fleet)
             printPoints(score)
             upos, exitCheck = getUserPosition()
-            
+
+        #Ending of the game
         cls()
         if islandChecker(islands):
-            print("You hit all islands! you lost :(")
-            time.sleep(2)
-            rmLine()
             defeat()
-            time.sleep(3)
+            time.sleep(2)
+            print("You hit all islands! you lost :(")
+            time.sleep(.5)
             print("Your Total ", end="")
             printPoints(score)
             time.sleep(3)
@@ -68,11 +67,10 @@ def main():
             print("Thanks for playing!")
             time.sleep(2)
         elif exitCheck != -1:
-            print("You Sunk All The Ships!")
-            time.sleep(2)
-            rmLine()
             celebration()
-            time.sleep(3)
+            time.sleep(.5)
+            print("You Sunk All The Ships!")
+            time.sleep(1)
             print("Your Total ", end="")
             printPoints(score)
             time.sleep(3)
@@ -83,7 +81,7 @@ def main():
             exitingLine()
         runner, sandboxMode, devMode = introScreen()
 
-#Banner shown after all ship have sunken
+#Loading "VICTORY!" banner line by line then wavy blue color 
 def celebration():
     banner = r"""
 
@@ -94,18 +92,27 @@ def celebration():
      ╚████╔╝ ██║╚██████╗   ██║   ╚██████╔╝██║  ██║   ██║   ██╗
       ╚═══╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝
     """
-
+    
     lines = banner.strip("\n").splitlines()
     colors = [17, 18, 19, 20, 26, 27, 32, 33, 39, 45, 51, 87] #navy to teal to cyan
 
+    #Loading "VICTORY!" Banner line by line
+    for line in banner.strip("\n").splitlines():
+            print(line)
+            time.sleep(.2)
+        
+    #Code for waving color
     frames = 33  # how many times the wave shifts before stopping
     for offset in range(frames):
         cls()  # clear screen each frame
         for row, line in enumerate(lines):
             color = colors[(row + offset) % len(colors)]
             print(f"\033[38;5;{color}m{line}\033[0m")
-        time.sleep(0.1)
+        time.sleep(.1)
+    cls()
+    print(banner.strip("\n"))
 
+#Loading "DEFEAT!" Banner line by line
 def defeat():
     banner = r"""
     ██████╗ ███████╗███████╗███████╗ █████╗ ████████╗██╗
@@ -115,9 +122,10 @@ def defeat():
     ██████╔╝███████╗██║     ███████╗██║  ██║   ██║   ██╗
     ╚═════╝ ╚══════╝╚═╝     ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚═╝
 """
+    #Code to load line by line
     for line in banner.strip("\n").splitlines():
         print(line)
-        time.sleep(.5)
+        time.sleep(.4)
 
 # ------------------ Main End ------------------
 
@@ -154,6 +162,7 @@ def getUserPosition():
             posList = []
             exitCheck = -1
             validPoint = False
+    easterEggs(posList)
     return posList, exitCheck
 
 #Vailidate user input
@@ -182,7 +191,9 @@ def hitShip(board, bposx, bposy, fleet, islands):
     and updates the board whether the hit was successful or not.
     If the position has already been hit or missed, it prints the user accordingly.
     '''
-    
+
+
+
     score = 0
     if board[bposy][bposx] == "1": 
         print("Hit!")
@@ -222,12 +233,14 @@ def checkBoard(board, checkVar):
                 return False      
     return True
 
+#Checks isladn
 def islandChecker(islands):
     for i in range(3, len(islands)):
         if islands[i] != -1:
             return False
     return True
-
+    
+#Island positions
 def islandsManager(board, islands, bposx, bposy):
     score = 0
     if board[bposy][bposx] == "4":
@@ -240,7 +253,7 @@ def islandsManager(board, islands, bposx, bposy):
     time.sleep(1)            
     return score
 
-#Control ships and gives points based on hit and sunk
+# Control ships and gives points based on hit and sunk
 def shipManager(board, fleet, bposx, bposy):
     score = 0
     if board[bposy][bposx] == "2":
@@ -280,18 +293,21 @@ def introScreen():
     cls()
     check = 0
     while check != 2:
-        check = int(input("Welcome to Battleship the game! \n\n1 - New Game"
-                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip())
-        if check == 1:
+        check = input("Welcome to Battleship the game! \n\n1 - New Game"
+                          "\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode\nEnter: ").strip()
+        if check == '1':
             return startGame()
-        elif check == 2:
+        elif check == '2':
             exit()
-        elif check == 3:
+        elif check == '3':
             instructionScreen()
-        elif check == 4:
+        elif check == '4':
             return sandboxMode()
-        else:
-            print("Enter valid number.")
+        elif check != "1234":
+            print("Enter Valid Number!")
+            time.sleep(2)
+            cls()
+            introScreen()
 
 # start new game
 def startGame():
@@ -306,6 +322,7 @@ def startGame():
 def exit():
     cls()
     exitingGame()
+    rmLine()
     time.sleep(1)
     sys.exit()
 
@@ -319,7 +336,7 @@ def instructionScreen():
     print()
     print("- Try to sink all enemy ships.")
     print("- Enter coordinates to attack (e.g., A5).")
-    print("- '\U0001F7E6' represents empty fields, '\U0001F7E5' represents a hit, '\U00002B1C' represents a miss.")
+    print("- '\U0001F7E6' represents empty fields, '\U0001F7E5' represents a hit, '\U0001F7E7' represents an island hit, '\U00002B1C' represents a miss.")
     print()
     print("━━━━━━━━━━━━ Instructions for Battleship ━━━━━━━━━━━━")
     time.sleep(2)
@@ -456,11 +473,11 @@ def loadingInstruction():
     print(f'Loading Instructions', end='', flush=True)
     for i in range(3):
         print('.', end='', flush=True)
-        time.sleep(.5)
+        time.sleep(.7)
     print()
     rmLine()
     print('Instructions Loaded Successfully!')
-    time.sleep(.5)
+    time.sleep(1)
     print()
 
 #Exiting visuals
@@ -472,7 +489,40 @@ def exitingLine():
     print()
     rmLine()
 
-# ------------------ Loading Screen End ------------------
+def easterEggs(upos):
+    if len(upos) != 0:
+        if upos[0].lower() == "a" and upos[1] == 10:
+            print("BRRRRRRRRT!")
+            time.sleep(1)
+        elif upos[0].lower() == "c" and upos[1] == 4:
+            print("BOOOOOOM!!!")
+            time.sleep(1)
+        elif upos[0].lower() == "d" and upos[1] == 6:
+            print("Roll for damage...")
+            time.sleep(1)
+        elif upos[0].lower() == "f" and upos[1] == 1:
+            print("VRRRROOOOOM!!")
+            time.sleep(1)
+        elif upos[0].lower() == "f" and upos[1] == 4:
+            print("Nice Jet!")
+            time.sleep(1)
+        elif upos[0].lower() == "f" and upos[1] == 10:
+            print("Vroom?")
+            time.sleep(1)
+        elif upos[0].lower() == "g" and upos[1] == 2:
+            print("E-sports?")
+            time.sleep(1)
+        elif upos[0].lower() == "h" and upos[1] == 8:
+            print(":(")
+            time.sleep(1)
+        elif upos[0].lower() == "i" and upos[1] == 7:
+            print("Nice car!")
+            time.sleep(1)
+        elif upos[0].lower() == "i" and upos[1] == 9:
+            print("Flagship!")
+            time.sleep(1)
+
+# ------------------ Loading Screen End --------------------
 
 # ------------------ Creating Board Start ------------------
 
@@ -492,21 +542,32 @@ def newBoard():
     return board
 
 #Determine placement of ships on board
-def setRandomShips(board, sandboxMode, devMode):
+def setRandomShips(board, sandboxMode):
 
     '''
-    Places ships of varying sizes (editable) randomly on the board without overlapping,
+    Places ships of varying sizes randomly on the board without overlapping,
+    then places each island on the board without overlapping the ships,
     and returns the updated board.
-    Follow the steps outlined in the comments below to
-    edit number of ships and their sizes.
     
-    Each ship list within fleet will contain all its positions in the order of:
-    position x, position y, position 2 x, position 2 y, ... position n x, position n y.
-    The first position (the value at position 0) will always be the size of the ship
-    The second position (The value at position 1) will always be its status (True for alive, False for sunk) 
-    
-    Default values for ships and sizes
+    Each ship hits are worth 100 points, with 50 points given when sunk an entire ship.
+    Each ship list within fleet will contain all these information in order:
+    The first position (the value at position 0) will always be the size of the ship;
+    The second position (The value at position 1) will always be its status (True for alive, False for sunk);
+    Locations of each ship positions (position x, position y, position 2 x, position 2 y, ... position n x, position n y.).
+
+    The island list consists of all these information in order:
+    The first position (the value at position 0) will always be the number of islands;
+    The second position (the value at position 1) will always be a boolean value that determines if all islands were hit or not;
+    The third position (the value at position 2) will always be the point value of each position;
+    Locations of each island positions (position x, position y, position 2 x, position 2 y, ... position n x, position n y.).
+
+    Each island's score value is determined based on the total points value of all the ships using this simple formula:
+
+    island score = total score of all ship values (sum of all ship sizes x 100) / number of islands
+
+
     '''
+    # Default ship sizes
 
     ship1 = [2, True]
     ship2 = [2, True]
@@ -514,7 +575,9 @@ def setRandomShips(board, sandboxMode, devMode):
     ship4 = [4, True]
     ship5 = [5, True]
 
-    islands = [5] # default value
+    fleet = [ship1, ship2, ship3, ship4, ship5] # Default fleet
+
+    islands = [5]  # Default islands
 
     if sandboxMode:
         temp = True
@@ -522,16 +585,24 @@ def setRandomShips(board, sandboxMode, devMode):
             checkCustom = input("Do you want to choose your own ships instead of default ships? (yes/no): ")
             rmLine()
             if checkCustom.strip().lower() == "yes":
-                fleet = fleetMaker() # sandbox custom fleet
+                fleet = fleetMaker(board, fleet, True) # sandbox custom fleet
                 temp = False
             elif checkCustom.strip().lower() == "no":
-                fleet = [ship1, ship2, ship3, ship4, ship5]  # Default fleet
+                fleet = fleetMaker(board, fleet, False)
                 temp = False
             else:
                 print("Invalid option. ", end="")
     else:
-        fleet = [ship1, ship2, ship3, ship4, ship5]  # Default fleet
+        fleet = fleetMaker(board, fleet, False)
+    
+    islandMaker(islands, sandboxMode, board, fleet)
 
+    return board, fleet, islands
+
+#Creates fleet and populates each ship in fleet with information (size, (boolean sunk or afloat), positions of the ship in x, y order)
+def fleetMaker(board, fleet, ifCustom):
+    if ifCustom:
+        fleet = fleetSizer()
     for ship in fleet:
         placed = False
         while not placed:
@@ -541,92 +612,36 @@ def setRandomShips(board, sandboxMode, devMode):
             if canPlaceShip(board, posx, posy, ship[0], direction):
                 placeShip(board, posx, posy, ship, direction)
                 placed = True
-    count = 0
+    return fleet
 
-    islandMaker(islands, devMode, board, fleet)
-
-    return board, fleet, islands
-
-def islandMaker(islands, devMode, board, fleet):
-    #calculates the points value for each island and gives it to islands list at location 1
-    # adds the location of each islands in posx, posy, ... way
-
-    if devMode:
-        cls()
-        temp = True
-        while temp:
-            checkCustom = input("Do you want custom number of islands instead of default islands (5)? (yes/no): ")
-            rmLine()
-            if checkCustom.strip().lower() == "yes":
-                temp2 = True
-                limit = 100
-                for i in board:
-                    for j in i:
-                        if j == "1":
-                            limit -= 1
-                limit = int(limit/2)
-                while temp2:
-                    print(f"Please enter the number of islands you want (limit is {limit}): ", end="")
-                    numRepeat = int(input())
-                    rmLine()
-                    if 1 <= numRepeat <= limit:
-                        islands[0] = numRepeat
-                        islandValue(islands, fleet)
-                        islandPlotter(board, islands)
-                        temp2 = False
-                    else:
-                        print("Invalid number. ", end="")
-                temp = False
-            elif checkCustom.strip().lower() == "no":
-                islandValue(islands, fleet)
-                islandPlotter(board, islands)
-                temp = False
-            else:
-                print("Invalid option. ", end="")
-    else:
-        islandValue(islands, fleet)
-        islandPlotter(board, islands)
-        print(islands[0])
-
-def islandValue(islands, fleet):
-    totalShipValue = 0
-    islandValue = 0
-    for i in fleet:
-        for j in range(i[0]):
-            totalShipValue += 100
-    islandValue = int(totalShipValue/islands[0])
-    islands.append(islandValue)
-    islands.append(False)
-
-def islandPlotter(board, islands):
-    for _ in range(islands[0]):
-        while True:
-            posx = random.randint(0, 9)
-            posy = random.randint(0, 9)
-            if board[posy][posx] == "0":
-                board[posy][posx] = "4"
-                islands.append(posx)
-                islands.append(posy) 
-                break
-
-#Determines how many ships and how big in sandbox mode
-def fleetMaker():
+#Determines how many ships and how big each ship is (user input)
+def fleetSizer():
     fleet = []
     check = True
     while check:
-        shipCount = int(input("How many ships do you want? (min - 1 | max - 6): "))
-        if shipCount <= 6 and shipCount >= 1:
-            check = False
+        shipCount = str(input("How many ships do you want? (min - 1 | max - 6): ")).strip()
+        if shipCount.isdigit():
+            shipCount = int(shipCount)
+            if 1 <= shipCount <= 6:
+                check = False
+            else:
+                rmLine()
+                print("Enter a valid value. ", end="")
         else:
             rmLine()
             print("Enter a valid value. ", end="")
     for i in range(shipCount):
         check = True
         while check:
-            shipSize = int(input(f"Please enter size of the ship {i+1} (min - 2 | max - 5): "))
-            if shipSize <= 5 and shipSize >= 2:
-                fleet.append([shipSize, True])
-                check = False
+            shipSize = str(input(f"Please enter size of the ship {i+1} (min - 2 | max - 5): ")).strip()
+            if shipSize.isdigit():
+                shipSize = int(shipSize)
+                if 2 <= shipSize <= 5:
+                    fleet.append([int(shipSize), True])
+                    check = False
+                else:
+                    rmLine()
+                    print("Enter a valid value. ", end="")
             else:
                 rmLine()
                 print("Enter a valid value. ", end="")
@@ -697,6 +712,76 @@ def placeShip(board, posx, posy, ship, direction):
             ship.append(posx+i)
             ship.append(posy)
 
+# Makes island list and populates them with information: 
+# (number of islands, point value of each island, boolean for if all islands hit, position for the islands in x, y order)
+def islandMaker(islands, sandboxMode, board, fleet):
+    '''
+    calculates the points value for each island and gives it to islands list at location 1
+    adds the location of each islands in posx, posy, ... way
+    '''
+    if sandboxMode:
+        cls()
+        temp = True
+        while temp:
+            checkCustom = input("Do you want custom number of islands instead of default islands (5)? (yes/no): ")
+            rmLine()
+            if checkCustom.strip().lower() == "yes":
+                temp2 = True
+                limit = 100
+                for i in board:
+                    for j in i:
+                        if j == "1":
+                            limit -= 1
+                limit = int(limit/2)
+                while temp2:
+                    print(f"Please enter the number of islands you want (limit is {limit}): ", end="")
+                    numRepeat = input().strip()
+                    rmLine()
+                    if numRepeat.isdigit():
+                        numRepeat = int(numRepeat)
+                        if 1 <= numRepeat <= limit:
+                            islands[0] = numRepeat
+                            islandValue(fleet, islands)
+                            islandPlotter(board, islands)
+                            temp2 = False
+                        else:
+                            print("Invalid number. ", end="")
+                    else:
+                        print("Invalid entry. ", end="")
+                temp = False
+            elif checkCustom.strip().lower() == "no":
+                islandValue(fleet, islands)
+                islandPlotter(board, islands)
+                temp = False
+            else:
+                print("Invalid option. ", end="")
+    else:
+        islandValue(fleet, islands)
+        islandPlotter(board, islands)
+
+# Appends islands list point value for each island and a boolean for if all islands hit
+def islandValue(fleet, islands):
+    totalShipValue = 0
+    islandValue = 0
+    for i in fleet:
+        for j in range(i[0]):
+            totalShipValue += 100
+    islandValue = int(totalShipValue/islands[0])
+    islands.append(islandValue)
+    islands.append(False)
+
+# Plots valid islands and stores inside islands list in x, y order based on the islands size position (islands[0])
+def islandPlotter(board, islands):
+    for _ in range(islands[0]):
+        while True:
+            posx = random.randint(0, 9)
+            posy = random.randint(0, 9)
+            if board[posy][posx] == "0":
+                board[posy][posx] = "4"
+                islands.append(posx)
+                islands.append(posy) 
+                break
+
 #Prints the outline and the board along with the colors
 def printBoard(gameBoard, devMode):
 
@@ -752,12 +837,6 @@ def cls():
 
 #Removes previous line
 def rmLine(): 
-
-    '''
-    Qol: Changed rmLoading() into rmLine() as it does the same thing plus using it at other parts
-    Uses ANSI escape codes to erase the line above and move the cursor up. 
-    '''
-     
     print("\033[1A\033[2K", end="")
 
 # ------------------ Creating Board End ------------------
@@ -765,6 +844,5 @@ def rmLine():
 #All in one deal
 if __name__ == "__main__":
     main()
-
-
-# Last edit: 11/26/2026 2:39 AM
+    
+# Last edit: 11/26/2026 10:11 PM
