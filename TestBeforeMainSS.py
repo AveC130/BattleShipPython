@@ -9,6 +9,15 @@ import random, time  # Set board and time
 import hashlib  # hashing for password
 import sys  # Used for system exit
 import getpass # Used for secret password
+import ctypes
+import os
+import time
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import termios
+    import tty
 
 # ----------------- Imports Break -----------------
 
@@ -293,19 +302,19 @@ def introScreen():
     
     cls()
     check = 0
+    print("Welcome to Battleship the game!\n")
     while check != 2:
-        print("Welcome to Battleship the game! \n\n1 - New Game\n2 - Exit\n3 - Instructions\n4 - Sandbox Mode")
-        check = input("Enter: ").strip()
-        if check == '1':
+        check = select_option(["New Game", "Exit", "Instructions", "Sandbox Mode"])
+        if check == 'New Game':
             return startGame()
-        elif check == '2':
+        elif check == 'Exit':
             exit()
-        elif check == '3':
+        elif check == 'Instructions':
             instructionScreen()
-        elif check == '4':
+        elif check == 'Sandbox Mode':
             return sandboxMode()
-        elif check != "1234":
-            rmLine()
+        else:
+            cls()
             print("Enter Valid Number!")
             time.sleep(2)
             cls()
@@ -843,9 +852,149 @@ def rmLine():
 
 # ------------------ Creating Board End ------------------
 
+# ------------------ StartIntro User Input ---------------
+def _enable_windows_ansi():
+    """Enable ANSI escape codes on Windows CMD/PowerShell if supported."""
+    if os.name != "nt":
+        return
+    try:
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+        mode = ctypes.c_ulong()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            # ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
+            kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+    except Exception:
+        pass
+
+def _is_interactive_tty():
+    """Return True only when stdin and stdout are attached to a real terminal."""
+    try:
+        return sys.stdin.isatty() and sys.stdout.isatty()
+    except Exception:
+        return False
+
+def _read_key_windows():
+    """Read a single key or arrow escape sequence on Windows."""
+    ch = msvcrt.getch()
+
+    # Legacy Windows console scan codes (\x00 or \xe0 + H/P)
+    if ch in (b"\x00", b"\xe0"):
+        ch2 = msvcrt.getch()
+        if ch2 == b"H":
+            return "UP"
+        if ch2 == b"P":
+            return "DOWN"
+        return ""
+
+    # ANSI escape sequences used by Windows Terminal and VS Code ConPTY
+    if ch == b"\x1b":
+        time.sleep(0.01)
+        if msvcrt.kbhit() and msvcrt.getch() in (b"[", b"O"):
+            time.sleep(0.01)
+            if msvcrt.kbhit():
+                code = msvcrt.getch()
+                if code == b"A":
+                    return "UP"
+                if code == b"B":
+                    return "DOWN"
+        return ""
+
+    if ch in (b"w", b"W", b"k", b"K"):
+        return "UP"
+    if ch in (b"s", b"S", b"j", b"J"):
+        return "DOWN"
+    if ch in (b"\r", b"\n"):
+        return "ENTER"
+    if ch == b"\x03":
+        raise KeyboardInterrupt
+    return ""
+
+def _read_key_posix():
+    """Read a single key or arrow escape sequence on macOS and Linux."""
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd)
+        # Unbuffered read captures multi-byte sequences (\x1b[A, \x1bOA) intact
+        data = os.read(fd, 8)
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
+    if data.startswith((b"\x1b[", b"\x1bO")):
+        if data.endswith(b"A"):
+            return "UP"
+        if data.endswith(b"B"):
+            return "DOWN"
+        return ""
+
+    if data in (b"w", b"W", b"k", b"K"):
+        return "UP"
+    if data in (b"s", b"S", b"j", b"J"):
+        return "DOWN"
+    if data in (b"\r", b"\n"):
+        return "ENTER"
+    return ""
+
+def _fallback_select(options, prompt):
+    """Numbered input() fallback for IDLE, Git Bash pipes, or non-TTY panes."""
+    print(prompt)
+    for i, option in enumerate(options, start=1):
+        print(f"  {i}. {option}")
+
+    while True:
+        raw = input(f"Enter choice (1-{len(options)}): ").strip()
+        if raw.isdigit():
+            idx = int(raw) - 1
+            if 0 <= idx < len(options):
+                return options[idx]
+        print(f"Please enter a number between 1 and {len(options)}.")
+
+def select_option(options, prompt="Use ↑/↓ (or W/S) and press Enter:"):
+    """Display an interactive terminal selector with cross-platform fallbacks."""
+    if not options:
+        raise ValueError("options must contain at least one item")
+
+    if not _is_interactive_tty():
+        return _fallback_select(options, prompt)
+
+    _enable_windows_ansi()
+    read_key = _read_key_windows if os.name == "nt" else _read_key_posix
+    selected = 0
+
+    print(prompt)
+    print("\033[?25l", end="", flush=True)  # Hide cursor
+    try:
+        while True:
+            for i, option in enumerate(options):
+                if i == selected:
+                    print(f"\033[2K  \033[1;36m>\033[0m \033[7m {option} \033[0m")
+                else:
+                    print(f"\033[2K    {option}")
+
+            key = read_key()
+            if key == "UP":
+                selected = (selected - 1) % len(options)
+            elif key == "DOWN":
+                selected = (selected + 1) % len(options)
+            elif key == "ENTER":
+                return options[selected]
+
+            print(f"\033[{len(options)}A\r", end="", flush=True)
+    except (OSError, Exception) as exc:
+        if isinstance(exc, KeyboardInterrupt):
+            raise
+        # Restore cursor and fall back cleanly if terminal refuses raw mode
+        print("\033[?25h", end="", flush=True)
+        return _fallback_select(options, prompt)
+    finally:
+        print("\033[?25h", end="", flush=True)  # Always restore cursor
+
+# ---------------- End Intro User Input -------------------
+
+
 #All in one deal
 if __name__ == "__main__":
     main()
 
-
-# Last edit: 11/26/2026 5:58 PM
+# Last edit: 11/27/2026 1:23 PM
