@@ -38,9 +38,6 @@ except ModuleNotFoundError:
 
 #Starting of game
 def main():
-    #runner = True
-    #devMode = False
-    #sandboxMode = False
     runner, sandboxMode, devMode = introScreen()
     while runner:
         cls()
@@ -246,7 +243,7 @@ def checkBoard(board, checkVar):
                 return False      
     return True
 
-#Checks isladn
+#Checks island
 def islandChecker(islands):
     for i in range(3, len(islands)):
         if islands[i] != -1:
@@ -475,7 +472,6 @@ def exitingGame():
     print()
     rmLine()
     print('Thanks For Playing!')
-    # time.sleep(1) moved to function exit() for universalizing this function
 
 #Loading instruction visuals
 def loadingInstruction(): 
