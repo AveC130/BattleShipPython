@@ -1,4 +1,4 @@
-# Battle Ship
+# A Game Of Battle Ship With A Twist
 
 A Python terminal Battleship game. Enter coordinates to attack squares and try to sink every ship.
 
