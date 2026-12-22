@@ -43,6 +43,9 @@ The board uses colored square characters. Their appearance and alignment may var
 
 ## Custom fleet
 
-Developer mode can be used to test a custom fleet. The current prompts allow 1–6 ships, with each ship sized from 2–5 squares.
-#For Developer Password and Information on how to access developer mode Contact ssarvshiv@gmail.com
+Developer mode can be used to test a custom fleet. 
+The current prompts allow 1–6 ships, with each ship sized from 2–5 squares.
+
+#For Developer Password and Information on how to access developer mode 
+Contact: ssarvshiv@gmail.com
 
