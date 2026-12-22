@@ -1,4 +1,4 @@
-# Battleship
+# Battle Ship
 
 A Python terminal Battleship game. Enter coordinates to attack squares and try to sink every ship.
 
