@@ -6,6 +6,7 @@ A Python terminal Battleship game. Enter coordinates to attack squares and try t
 
 - 10×10 board with coordinates A1–J10
 - Random ship placement
+- Random island placement
 - Hit, miss, and repeat-attack messages
 - Ship-sunk messages and a victory banner
 - Optional developer mode to reveal ships
